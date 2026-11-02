@@ -36,6 +36,13 @@ const fallbackSlides: HeroSlide[] = [
   },
 ];
 
+// Permanent homepage introduction, independent from API-managed carousel content.
+const heroIntroduction = {
+  label: 'Sri Datta Humane Services',
+  title: 'Compassionate Service to Humanity',
+  text: 'Join SDHS volunteers in community service programs that support people in need.',
+};
+
 function Hero() {
   const [heroSlides, setHeroSlides] = useState<HeroSlide[]>(fallbackSlides);
 
@@ -89,85 +96,92 @@ function Hero() {
 
   return (
     <section id="home" className="sdhs-hero-carousel">
-      <div
-        id="sdhsHeroCarousel"
-        className="carousel slide carousel-fade"
-        data-bs-ride="carousel"
-        data-bs-interval="4500"
-      >
-        <div className="carousel-indicators">
-          {heroSlides.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              data-bs-target="#sdhsHeroCarousel"
-              data-bs-slide-to={index}
-              className={index === 0 ? 'active' : ''}
-              aria-current={index === 0 ? 'true' : undefined}
-              aria-label={`Slide ${index + 1}`}
-            />
-          ))}
-        </div>
+      <div className="container">
+        <div className="sdhs-hero-layout">
+          <div className="sdhs-hero-copy">
+            <span className="sdhs-hero-label">{heroIntroduction.label}</span>
+            <h1>{heroIntroduction.title}</h1>
+            <p>{heroIntroduction.text}</p>
 
-        <div className="carousel-inner">
-          {heroSlides.map((slide, index) => (
-            <div className={`carousel-item ${index === 0 ? 'active' : ''}`} key={`${slide.title}-${index}`}>
-              <div
-                className="sdhs-hero-slide"
-                style={
-                  slide.image
-                    ? { backgroundImage: `url(${slide.image})` }
-                    : undefined
-                }
-              >
-                <div className="sdhs-hero-overlay"></div>
-
-                <div className="container position-relative">
-                  <div className="row min-vh-100 align-items-center">
-                    <div className="col-lg-8 col-xl-7">
-                      <span className="sdhs-hero-label">{slide.label}</span>
-                      <h1>{slide.title}</h1>
-                      <p>{slide.text}</p>
-
-                      <div className="d-flex gap-3 mt-4 flex-wrap">
-                        <a href="/join-us" className="btn btn-primary btn-lg">
-                          Join as Volunteer
-                        </a>
-                        <a href="#services" className="btn btn-light btn-lg">
-                          Explore Services
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="sdhs-hero-actions">
+              <a href="/join-us" className="btn btn-primary">Join Us</a>
+              <a href="#events" className="btn btn-light">Upcoming Events</a>
             </div>
-          ))}
+          </div>
+
+          <div className="sdhs-featured-activities">
+            <div
+              id="sdhsHeroCarousel"
+              className="carousel slide carousel-fade"
+              data-bs-ride="carousel"
+              data-bs-interval="4500"
+            >
+              <div className="carousel-inner">
+                {heroSlides.map((slide, index) => (
+                  <article
+                    className={`carousel-item ${index === 0 ? 'active' : ''}`}
+                    key={`${slide.title}-${index}`}
+                  >
+                    <div className="sdhs-hero-image-shell">
+                      {slide.image ? (
+                        <img className="sdhs-hero-image" src={slide.image} alt={slide.title} />
+                      ) : (
+                        <div className="sdhs-hero-image-placeholder">
+                          <span>SDHS Community Service</span>
+                        </div>
+                      )}
+
+                      {heroSlides.length > 1 && (
+                        <>
+                          <button
+                            className="carousel-control-prev"
+                            type="button"
+                            data-bs-target="#sdhsHeroCarousel"
+                            data-bs-slide="prev"
+                          >
+                            <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span className="visually-hidden">Previous activity</span>
+                          </button>
+                          <button
+                            className="carousel-control-next"
+                            type="button"
+                            data-bs-target="#sdhsHeroCarousel"
+                            data-bs-slide="next"
+                          >
+                            <span className="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span className="visually-hidden">Next activity</span>
+                          </button>
+                        </>
+                      )}
+                    </div>
+
+                    <div className="sdhs-featured-caption">
+                      <span>{slide.label}</span>
+                      <h2>{slide.title}</h2>
+                      <p>{slide.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {heroSlides.length > 1 && (
+                <div className="carousel-indicators">
+                  {heroSlides.map((_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      data-bs-target="#sdhsHeroCarousel"
+                      data-bs-slide-to={index}
+                      className={index === 0 ? 'active' : ''}
+                      aria-current={index === 0 ? 'true' : undefined}
+                      aria-label={`Show featured activity ${index + 1}`}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-
-        {heroSlides.length > 1 && (
-          <>
-            <button
-              className="carousel-control-prev"
-              type="button"
-              data-bs-target="#sdhsHeroCarousel"
-              data-bs-slide="prev"
-            >
-              <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span className="visually-hidden">Previous</span>
-            </button>
-
-            <button
-              className="carousel-control-next"
-              type="button"
-              data-bs-target="#sdhsHeroCarousel"
-              data-bs-slide="next"
-            >
-              <span className="carousel-control-next-icon" aria-hidden="true"></span>
-              <span className="visually-hidden">Next</span>
-            </button>
-          </>
-        )}
       </div>
     </section>
   );
