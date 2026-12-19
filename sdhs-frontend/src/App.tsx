@@ -1,61 +1,36 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-
+import { usePublicList, type PublicEvent, type PublicPhoto } from './api';
+import { STATIC_PHOTOS } from './photos';
+import { SAMPLE_EVENTS } from './sampleEvents';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Events from './pages/Events';
+import Gallery from './pages/Gallery';
 import Home from './pages/Home';
-import JoinUs from './pages/JoinUs';
-import Login from './pages/Login';
-import AdminRoute from './components/AdminRoute';
-import VolunteerDashboard from './pages/VolunteerDashboard';
-import EventRegistration from './pages/EventRegistration';
-import MyRegistrations from './pages/MyRegistrations';
-import AddVolunteers from './pages/AddVolunteers';
-import RegistrationDetails from './pages/RegistrationDetails';
-import AdminImageUpload from './pages/AdminImageUpload';
-import VolunteerPaymentPage from './pages/VolunteerPaymentPage';
-import AdminPaymentVerification from './pages/AdminPaymentVerification';
-import AdminRegistrationApproval from './pages/AdminRegistrationApproval';
-import AdminParticipantApproval from './pages/AdminParticipantApproval';
-import AdminParticipantReport from './pages/AdminParticipantReport';
-import AdminDashboard from './pages/AdminDashboard';
-import AdminEventManagement from './pages/AdminEventManagement';
-import AdminVolunteerApplicants from './pages/AdminVolunteerApplicants';
-import AdminLanding from './pages/AdminLanding';
+import Legal from './pages/Legal';
+import { privacy, terms } from './legal';
+import { usePath } from './router';
+import { Footer, Header } from './ui';
 
-function App() {
-  useEffect(() => {
-    AOS.init({
-      duration: 900,
-      once: true,
-      easing: 'ease-in-out',
-    });
-  }, []);
-
+export default function App() {
+  const path = usePath();
+  const live = usePublicList<PublicEvent>('/events');
+  const events = import.meta.env.DEV && live?.length === 0 ? SAMPLE_EVENTS : live; // sample data: dev preview only
+  const photos = usePublicList<PublicPhoto>('/gallery?limit=24');
+  // Static photos stand in until office staff flag photos for the site (see photos.ts).
+  const list = photos?.length ? photos : STATIC_PHOTOS;
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/join-us" element={<JoinUs />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/admin/landing" element={<AdminRoute><AdminLanding /></AdminRoute>} />
-        <Route path="/volunteer/dashboard" element={<VolunteerDashboard />} />
-        <Route path="/events/register" element={<EventRegistration />} />
-        <Route path="/volunteer/registrations" element={<MyRegistrations />} />
-        <Route path="/volunteer/add-volunteers/:registrationId" element={<AddVolunteers />} />
-        <Route path="/volunteer/registration/:registrationId" element={<RegistrationDetails />} />
-        <Route path="/admin/images" element={<AdminRoute><AdminImageUpload /></AdminRoute>} />
-        <Route path="/volunteer/payment/:registrationId" element={<VolunteerPaymentPage />}/>
-        <Route path="/admin/dashboard" element={<AdminRoute><AdminDashboard /></AdminRoute>}/>
-        <Route path="/admin/events" element={<AdminRoute><AdminEventManagement /></AdminRoute>}/>
-        <Route path="/admin/volunteer-applicants" element={<AdminRoute><AdminVolunteerApplicants /></AdminRoute>}/>
-        <Route path="/admin/payment-verification" element={<AdminRoute><AdminPaymentVerification /></AdminRoute>}/>
-        <Route path="/admin/registration-approval" element={<AdminRoute><AdminRegistrationApproval /></AdminRoute>}/>
-        <Route path="/admin/participant-approval" element={<AdminRoute><AdminParticipantApproval /></AdminRoute>}/>
-        <Route path="/admin/participant-report" element={<AdminRoute><AdminParticipantReport /></AdminRoute>}/>
-      </Routes>
-    </BrowserRouter>
+    <>
+      <Header />
+      <main id="main">
+        {path === '/about' ? <About />
+          : path === '/events' ? <Events events={events} />
+          : path === '/gallery' ? <Gallery photos={list} loading={false} />
+          : path === '/contact' ? <Contact />
+          : path === '/privacy' ? <Legal doc={privacy} other={{ to: '/terms', label: 'Read the Terms of Use' }} />
+          : path === '/terms' ? <Legal doc={terms} other={{ to: '/privacy', label: 'Read the Privacy Policy' }} />
+          : <Home events={events} photos={list} />}
+      </main>
+      <Footer />
+    </>
   );
 }
-
-export default App;
