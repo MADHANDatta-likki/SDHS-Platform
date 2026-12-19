@@ -4,21 +4,22 @@ import { useEffect, useState, type AnchorHTMLAttributes } from 'react';
 const listeners = new Set<() => void>();
 
 export function navigate(to: string) {
-  if (to === location.pathname) return;
+  if (to === location.pathname + location.search) return;
   history.pushState(null, '', to);
   window.scrollTo(0, 0);
   listeners.forEach((fn) => fn());
 }
 
 export function usePath(): string {
-  const [path, setPath] = useState(location.pathname);
+  // State holds path + query so a change of only the query (a program id) re-renders; callers get the path.
+  const [path, setPath] = useState(location.pathname + location.search);
   useEffect(() => {
-    const update = () => setPath(location.pathname);
+    const update = () => setPath(location.pathname + location.search);
     listeners.add(update);
     window.addEventListener('popstate', update);
     return () => { listeners.delete(update); window.removeEventListener('popstate', update); };
   }, []);
-  return path.replace(/\/+$/, '') || '/';
+  return path.split('?')[0].replace(/\/+$/, '') || '/';
 }
 
 export function Link({ to, onClick, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
