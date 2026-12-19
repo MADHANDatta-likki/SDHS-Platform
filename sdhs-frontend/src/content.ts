@@ -1,5 +1,5 @@
 // All site copy lives here so it is easy to edit. Ported from the previous sdhs.in site.
-export const APP_URL = (import.meta.env.VITE_APP_URL || 'https://sdhs-volunteer.web.app' /* temporary: switch to https://app.sdhs.in once that domain is live */).replace(/\/+$/, '');
+export const APP_URL = (import.meta.env.VITE_APP_URL || 'https://app.sdhs.in').replace(/\/+$/, '');
 export const API_URL = (import.meta.env.VITE_API_BASE_URL || 'https://api.sdhs.in/api/public').replace(/\/+$/, '');
 export const LOGIN_URL = `${APP_URL}/login`;
 export const REGISTER_URL = `${APP_URL}/register`;
