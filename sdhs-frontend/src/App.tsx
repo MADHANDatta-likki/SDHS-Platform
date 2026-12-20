@@ -6,6 +6,7 @@ import { SAMPLE_EVENTS } from './sampleEvents';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Events from './pages/Events';
+import Faq from './pages/Faq';
 import Gallery from './pages/Gallery';
 import Programs from './pages/Programs';
 import Home from './pages/Home';
@@ -33,6 +34,7 @@ export default function App() {
       <main id="main">
         {path === '/about' ? <About />
           : path === '/events' ? <Events events={events} />
+          : path === '/faq' ? <Faq />
           : path === '/programs' ? <Programs />
           : path === '/gallery' ? <Gallery photos={list} loading={false} />
           : path === '/contact' ? <Contact />

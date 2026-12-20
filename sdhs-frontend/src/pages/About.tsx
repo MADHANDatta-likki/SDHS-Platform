@@ -1,4 +1,5 @@
 import { about, faqs, relief, leaders, leadersPhoto, pillars, stats } from '../content';
+import { Link } from '../router';
 import { CtaBand, Head, PageHeader, Reveal } from '../ui';
 
 export default function About() {
@@ -55,6 +56,7 @@ export default function About() {
         <div className="wrap narrow">
           <Head label="FAQ" title="Frequently asked questions" />
           {faqs.map((f, i) => <details key={f.q} open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          <p><Link to="/faq">See all questions</Link></p>
         </div>
       </section>
       <CtaBand />

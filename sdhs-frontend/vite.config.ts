@@ -2,12 +2,19 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { faqs } from './src/faqs';
 import { PAGES, canonical } from './src/seo';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 // Crawlers that skip JS still get the right title/description/canonical per route:
 // write dist/<route>/index.html (the host serves real files before its SPA rewrite).
+const faqJsonLd = `    <script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}).replace(/</g, '\\u003c')}</script>\n`;
+
 function perRouteHead(): Plugin {
   let outDir = 'dist';
   return {
@@ -24,7 +31,7 @@ function perRouteHead(): Plugin {
           .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(p.description)}"`)
           .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${canonical(path)}"`)
           .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${canonical(path)}"`)
-          .replace('</head>', p.index === false ? '    <meta name="robots" content="noindex" />\n  </head>' : '</head>');
+          .replace('</head>', (p.index === false ? '    <meta name="robots" content="noindex" />\n' : '') + (path === '/faq' ? faqJsonLd : '') + '  </head>');
         const file = join(outDir, path === '/' ? 'index.html' : `${path.slice(1)}/index.html`);
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, html);

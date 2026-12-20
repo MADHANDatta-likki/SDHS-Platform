@@ -19,6 +19,10 @@ export const PAGES: Record<string, { title: string; description: string; index?:
     title: `Our work: SDHS service programs and volunteers served | ${BRAND}`,
     description: 'Service programs SDHS has carried out, with the number of volunteers who took part and photos from each.',
   },
+  '/faq': {
+    title: `FAQ: how to volunteer with SDHS | ${BRAND}`,
+    description: 'Answers to common questions: what SDHS is, where it works, who can volunteer, how to sign up and how to contact the office.',
+  },
   '/gallery': {
     title: `Photo gallery of SDHS service activities | ${BRAND}`,
     description: 'Photos from SDHS volunteer service programs: medical camps, annadanam, relief work and community events.',

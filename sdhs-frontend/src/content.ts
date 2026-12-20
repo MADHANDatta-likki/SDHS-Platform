@@ -43,12 +43,7 @@ export const stats = [
   { value: '3000+', label: 'Total Volunteers' },
 ];
 
-export const faqs = [
-  { q: 'What is the purpose of service?', a: 'Seva promotes unity, social harmony, and the common good. It reminds us of our responsibility toward one another.' },
-  { q: 'Why should I become a volunteer?', a: 'Volunteering helps us serve the community, learn discipline, practice equality, and contribute meaningfully to society.' },
-  { q: 'How do I sign up as a volunteer?', a: 'Use the Join Us button to create your volunteer account. The SDHS team will review it and guide you through the enrollment process.' },
-  { q: 'Are there any age restrictions?', a: 'Volunteers from different age groups can participate based on the activity and guidance from the organization.' },
-];
+export { faqs } from './faqs';
 
 export const contact = {
   address: 'SDHS, 2-4-52, Beside Ramgopalpet Police Station, MG Road, Secunderabad, Telangana - 500003, India.',
